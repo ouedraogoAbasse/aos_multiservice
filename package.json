@@ -1,0 +1,12 @@
+{
+  "name": "aos-multiservice",
+  "private": true,
+  "scripts": {
+    "install:all": "python -m pip install -r requirements.txt && npm --prefix client install",
+    "migrate": "python backend/manage.py migrate && python backend/manage.py init_aos",
+    "dev:api": "python backend/manage.py runserver 8000",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "test": "python backend/manage.py test shop"
+  }
+}

@@ -1,0 +1,7 @@
+.env
+data/
+node_modules/
+client/dist/
+backend/staticfiles/
+__pycache__/
+*.pyc

@@ -1,0 +1,42 @@
+# Déploiement Render : un seul service web (Django + front React), base SQLite sur disque persistant.
+services:
+  - type: web
+    name: aos-multiservice
+    runtime: python
+    plan: starter            # le disque persistant nécessite un plan payant (sinon la base est effacée à chaque déploiement)
+    buildCommand: ./build.sh
+    startCommand: cd backend && python manage.py migrate --noinput && python manage.py init_aos && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /api/health
+    disk:
+      name: aos-data
+      mountPath: /var/data   # contient aos.db (base) et uploads/ (images produits)
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_VERSION
+        value: 20
+      - key: DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: ARZEKA_BASE_URL
+        value: https://pgw-test.fasoarzeka.bf/   # passer à https://pgw.fasoarzeka.bf/ en production
+      - key: ARZEKA_USERNAME
+        sync: false
+      - key: ARZEKA_PASSWORD
+        sync: false
+      - key: ARZEKA_MERCHANT_ID
+        sync: false
+      - key: ARZEKA_HASH_SECRET
+        sync: false
+      - key: SMTP_USER
+        sync: false          # facultatif (e-mails de confirmation)
+      - key: SMTP_PASS
+        sync: false
